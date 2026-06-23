@@ -58,6 +58,7 @@ import {
 import { DEFAULT_PARAMS } from '../types'
 import type { AmazonPlannerSession, CustomStyleReference, StyleReferenceEditState } from '../types'
 import StyleReferenceEditorModal from './StyleReferenceEditorModal'
+import ImageTranslator from './ImageTranslator'
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, CopyIcon, EditIcon, EyeIcon, HistoryIcon, PhotoIcon, PlusIcon, RefreshIcon, TrashIcon } from './icons'
 
 const FIELD_CLASS = 'w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.08] dark:bg-gray-950 dark:text-gray-100 dark:placeholder:text-gray-500'
@@ -1522,6 +1523,7 @@ export default function AmazonPlanner() {
               {([
                 ['listing', 'Listing 图'],
                 ['aplus', 'A+ 图'],
+                ['translate', '图片翻译'],
               ] as const).map(([mode, label]) => (
                 <button
                   key={mode}
@@ -1647,6 +1649,7 @@ export default function AmazonPlanner() {
         )}
       </div>
 
+      {plannerMode !== 'translate' && (
       <div className="grid gap-0 lg:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
         <div className="border-b border-gray-200 p-4 dark:border-white/[0.08] sm:p-5 lg:border-b-0 lg:border-r">
           <div className={`rounded-xl border p-3 shadow-sm transition ${getGuidePanelClass(plannerGuideActive)}`}>
@@ -2581,7 +2584,9 @@ export default function AmazonPlanner() {
           )}
         </div>
       </div>
+      )}
     </section>
+          {plannerMode === 'translate' && <ImageTranslator />}
     </>
   )
 }

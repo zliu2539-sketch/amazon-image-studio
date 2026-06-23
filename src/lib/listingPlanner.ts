@@ -2,7 +2,7 @@ import type { AmazonImageKind, AmazonPromptDraft } from './amazonPrompt'
 import type { AmazonStyleDensityMode } from '../types'
 import { calculateImageSize, type SizeTier } from './size'
 
-export type AmazonPlannerMode = 'listing' | 'aplus'
+export type AmazonPlannerMode = 'listing' | 'aplus' | 'translate'
 export type { AmazonStyleDensityMode } from '../types'
 export type APlusContentType = 'standard' | 'standard-large' | 'premium' | 'mobile'
 export type APlusModuleKind =
